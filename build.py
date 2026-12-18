@@ -9,7 +9,7 @@ SITE = "https://tatianapanova.github.io/"
 TG = "https://t.me/tatifomichova"
 IG = "https://www.instagram.com/tatiii_panova"
 BOT = "https://t.me/RestartClub_womencircle_bot"
-PRICE = dict(session="1 777 €", journey="17 777 €", more1="977 €", more2="1 977 €", club="25 €", black="666 €")
+PRICE = dict(session="1 777 €", journey="17 777 €", more1="977 €", more2="1 977 €", club="25 €", black="333 €")
 PRICE = {k: v.replace(" ", "\u00a0") for k, v in PRICE.items()}
 LANGS = ("ru", "uk", "en")
 
@@ -51,7 +51,7 @@ html = f"""<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0a09">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23962733'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%23f4efe8' stroke-width='2.4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header id="head"><a href="#top">Tatiana Panova</a>
@@ -133,11 +133,13 @@ html = f"""<!DOCTYPE html>
 <li><time>2027</time><div>{t("h3","Следующие круги","Наступні кола","The next circles")}{t("p","Новые даты Татьяна объявляет в Instagram.","Нові дати Тетяна оголошує в Instagram.","Tatiana announces new dates on Instagram.")}</div>{ext(("Открыть Instagram","Відкрити Instagram","Open Instagram"),IG)}</li>
 </ol></section>
 
-<section class="black" id="black"><div>{t("h2","Сессии чёрной магии","Сесії чорної магії","Black magic sessions")}
-{t("p","Для тех, кто готов заглянуть в&nbsp;свою тень. Глубокая личная сессия при свечах: о&nbsp;страхах, желаниях и&nbsp;силе, которую Вы прятали даже от&nbsp;себя.","Для тих, хто готовий зазирнути у&nbsp;свою тінь. Глибока особиста сесія при свічках: про страхи, бажання і&nbsp;силу, яку Ви ховали навіть від&nbsp;себе.","For those ready to look into their own shadow. A deep personal session by candlelight: about fears, desires and the power You have hidden even from Yourself.")}
+<section class="black" id="black"><figure>{img("gold",1152,2048,"Татьяна с закрытыми глазами в тёплом свете свечей","Тетяна із заплющеними очима в теплому світлі свічок","Tatiana with eyes closed in warm candlelight")}</figure><div>
+{t("h2","Сессии чёрной магии","Сесії чорної магії","Black magic sessions")}
+{t("p","Тихий час при свечах. Мы замедляемся, дышим и бережно встречаемся с&nbsp;теми частями Вас, что ждали в&nbsp;тени, чтобы вернуть их&nbsp;Вам как силу.","Тиха година при свічках. Ми сповільнюємося, дихаємо й дбайливо зустрічаємося з&nbsp;тими частинами Вас, що чекали в&nbsp;тіні, щоб повернути їх&nbsp;Вам як силу.","A quiet hour by candlelight. We slow down, breathe and gently meet the parts of You that have waited in the shadow, to return them to You as strength.")}
+{t("p","Вашей тьмы не нужно бояться. В&nbsp;ней отдыхает Ваш свет.","Вашої темряви не треба боятися. У&nbsp;ній відпочиває Ваше світло.","There is no need to fear Your darkness. It is where Your light rests.",'class="say"')}
 {ticks(("1 встреча, 1–2 часа","1 зустріч, 1–2 години","1 meeting, 1–2 hours"),CHANNELS,PRIVATE)}
 <div class="price">{PRICE['black']}</div>
-{tg(("Записаться на сессию","Записатися на сесію","Book a session"),("Здравствуйте, Татьяна! Хочу записаться на сессию чёрной магии.","Вітаю, Тетяно! Хочу записатися на сесію чорної магії.","Hello Tatiana! I would like to book a black magic session."))}</div></section>
+{tg(("Записаться на сессию","Записатися на сесію","Book a session"),("Здравствуйте, Татьяна! Хочу записаться на сессию чёрной магии.","Вітаю, Тетяно! Хочу записатися на сесію чорної магії.","Hello Tatiana! I would like to book a black magic session."),"link")}</div></section>
 
 <section class="after"><div>{t("h2","Что просыпается внутри","Що прокидається всередині","What awakens within")}
 <ul>{t("li","Вкус к&nbsp;жизни","Смак до&nbsp;життя","A taste for life")}{t("li","Уверенность в&nbsp;себе","Упевненість у&nbsp;собі","Confidence in Yourself")}{t("li","Решения из внутреннего «да»","Рішення з&nbsp;внутрішнього «так»","Decisions made from an inner “yes”")}{t("li","Тепло и&nbsp;энергия в&nbsp;теле","Тепло й&nbsp;енергія в&nbsp;тілі","Warmth and energy in the body")}{t("li","Ясность, куда идти дальше","Ясність, куди йти далі","Clarity on where to go next")}{t("li","Смелость быть видимой","Сміливість бути видимою","The courage to be seen")}</ul>
