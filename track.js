@@ -1,5 +1,6 @@
-// Usage statistics, only after the visitor accepts. No IP address, no fingerprint, no name:
-// a random visitor id in localStorage, general browser info, the mouse trail and clicks.
+// Usage statistics, on by default; a visitor who opts out on privacy.html (tp-consent = 'no') is not counted.
+// No IP address, no fingerprint, no name: a random visitor id in localStorage, general browser info,
+// the mouse trail and clicks.
 import { firebaseConfig, SDK } from './firebase-config.js';
 import { TICK, Trail, sectionsOf, nameOf, locate, kindOf, CONTACT } from './codec.js';
 
@@ -7,28 +8,6 @@ const store = {
   get: k => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
 };
-
-const TEXT = {
-  ru: ['Сайт собирает статистику посещений: движение мыши, клики и тип браузера. Без имён и IP-адресов.', 'Принять', 'Отказаться', 'Подробнее'],
-  uk: ['Сайт збирає статистику відвідувань: рух миші, кліки й тип браузера. Без імен та IP-адрес.', 'Прийняти', 'Відмовитися', 'Докладніше'],
-  en: ['This site collects visit statistics: mouse movement, clicks and browser type. No names or IP addresses.', 'Accept', 'Decline', 'Details'],
-};
-function banner() {
-  const el = document.createElement('div');
-  el.id = 'consent'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Statistics');
-  const fill = () => {
-    const [p, yes, no, more] = TEXT[document.documentElement.lang] || TEXT.en;
-    el.innerHTML = `<p>${p} <a href="privacy.html">${more}</a></p><button data-c="no">${no}</button><button data-c="yes">${yes}</button>`;
-  };
-  fill();
-  document.querySelectorAll('#lang button').forEach(b => b.addEventListener('click', fill));
-  el.addEventListener('click', e => {
-    const c = e.target.dataset?.c; if (!c) return;
-    store.set('tp-consent', c); el.remove();
-    if (c === 'yes') start();
-  });
-  document.body.append(el);
-}
 
 function rid(n) {
   const a = 'abcdefghijkmnpqrstuvwxyz23456789';
@@ -101,7 +80,4 @@ async function start() {
 
 // Runs last: everything above must be initialised first.
 const off = !firebaseConfig || window.top !== window || new URLSearchParams(location.search).has('notrack');
-if (!off) {
-  const c = store.get('tp-consent');
-  if (c === 'yes') start(); else if (c !== 'no') banner();
-}
+if (!off && store.get('tp-consent') !== 'no') start();
