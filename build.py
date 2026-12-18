@@ -33,7 +33,7 @@ def date(until, d, title, text, msg):
             + tg(("Занять место", "Зайняти місце", "Save my place"), msg, "link") + "</li>")
 
 CHANNELS = ("Telegram, WhatsApp или Zoom", "Telegram, WhatsApp або Zoom", "Telegram, WhatsApp or Zoom")
-PRIVATE = ("Полная конфиденциальность", "Повна конфіденційність", "Complete confidentiality")
+PRIVATE = ("Личный бренд, своё дело и видимость", "Особистий бренд, своя справа і видимість", "Personal brand, business and visibility")
 
 html = f"""<!DOCTYPE html>
 <html lang="ru">
@@ -80,7 +80,7 @@ html = f"""<!DOCTYPE html>
 {t("p","Возможно, Вы здесь не случайно. Возможно, это тот самый момент, когда стоит выбрать большее.","Можливо, Ви тут не випадково. Можливо, це саме той момент, коли варто обрати більше.","Perhaps You are not here by accident. Perhaps this is the moment to choose more.")}</div></section>
 
 <section class="sessions" id="sessions">{t("h2","Наедине с&nbsp;Татьяной","Наодинці з&nbsp;Тетяною","One to one with Tatiana")}
-{t("p","Пространство только для Вас. Ваш вопрос, Ваш масштаб, Ваш темп.","Простір лише для Вас. Ваше питання, Ваш масштаб, Ваш темп.","A space that is only Yours. Your question, Your scale, Your pace.")}
+{t("p","Индивидуальная работа над Вашими целями. Ваш вопрос, Ваш масштаб, Ваш темп.","Індивідуальна робота над Вашими цілями. Ваше питання, Ваш масштаб, Ваш темп.","Individual work on Your goals. Your question, Your scale, Your pace.")}
 <article class="offer"><figure>{img("laugh",1200,1600,"Татьяна смеётся в солнечном свете","Тетяна сміється в сонячному світлі","Tatiana laughing in the sunlight")}</figure><div>
 {t("h3","Личная сессия","Особиста сесія","Personal session")}
 {t("p","Одна встреча, чтобы услышать себя, назвать своё желание по имени и увидеть следующий шаг.","Одна зустріч, щоб почути себе, назвати своє бажання на ім’я і побачити наступний крок.","One meeting to hear Yourself, call Your desire by its name and see the next step.")}
@@ -135,9 +135,9 @@ html = f"""<!DOCTYPE html>
 
 <section class="black" id="black"><figure>{img("gold",1152,2048,"Татьяна с закрытыми глазами в тёплом свете свечей","Тетяна із заплющеними очима в теплому світлі свічок","Tatiana with eyes closed in warm candlelight")}</figure><div>
 {t("h2","Сессии чёрной магии","Сесії чорної магії","Black magic sessions")}
-{t("p","Тихий час при свечах. Мы замедляемся, дышим и бережно встречаемся с&nbsp;теми частями Вас, что ждали в&nbsp;тени, чтобы вернуть их&nbsp;Вам как силу.","Тиха година при свічках. Ми сповільнюємося, дихаємо й дбайливо зустрічаємося з&nbsp;тими частинами Вас, що чекали в&nbsp;тіні, щоб повернути їх&nbsp;Вам як силу.","A quiet hour by candlelight. We slow down, breathe and gently meet the parts of You that have waited in the shadow, to return them to You as strength.")}
+{t("p","Индивидуальная сессия о&nbsp;внутренних блоках: страхах и&nbsp;убеждениях, которые Вас сдерживают, и&nbsp;о&nbsp;том, как превратить их в&nbsp;силу.","Індивідуальна сесія про внутрішні блоки: страхи й переконання, які Вас стримують, і&nbsp;про те, як перетворити їх на&nbsp;силу.","An individual session on inner blocks: the fears and beliefs that hold You back, and how to turn them into strength.")}
 {t("p","Вашей тьмы не нужно бояться. В&nbsp;ней отдыхает Ваш свет.","Вашої темряви не треба боятися. У&nbsp;ній відпочиває Ваше світло.","There is no need to fear Your darkness. It is where Your light rests.",'class="say"')}
-{ticks(("1 встреча, 1–2 часа","1 зустріч, 1–2 години","1 meeting, 1–2 hours"),CHANNELS,PRIVATE)}
+{ticks(("1 встреча, 1–2 часа","1 зустріч, 1–2 години","1 meeting, 1–2 hours"),CHANNELS)}
 <div class="price">{PRICE['black']}</div>
 {tg(("Записаться на сессию","Записатися на сесію","Book a session"),("Здравствуйте, Татьяна! Хочу записаться на сессию чёрной магии.","Вітаю, Тетяно! Хочу записатися на сесію чорної магії.","Hello Tatiana! I would like to book a black magic session."),"link")}</div></section>
 
