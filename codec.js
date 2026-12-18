@@ -1,12 +1,14 @@
 // Mouse trail codec, shared by the tracker and the admin page.
 // A position is stored relative to the page section under the pointer, not in pixels,
 // so a trail recorded on a phone still lands on the right spot of a desktop layout.
-// One sample = 3 characters: section index, x and y inside that section, each 0–63 in base64url.
+// Format 2 (trail starts with "2:"): one sample = 5 characters in base64url: section index (1 char),
+// then x and y inside that section as 0–4095 (2 chars each), i.e. finer than a pixel on any screen.
+// Format 1 (older visits, no prefix): 3 characters, x and y as 0–63.
 // A sample repeated n more times (pointer resting, 1 ≤ n ≤ 63) is written as "~" + one char.
 // Samples are taken every TICK ms, so a resting pointer costs 2 characters per 12.6 s.
 export const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 export const TICK = 200;
-const q = f => B64[Math.max(0, Math.min(63, Math.floor(f * 64)))];
+const q2 = f => { const n = Math.max(0, Math.min(4095, Math.floor(f * 4096))); return B64[n >> 6] + B64[n & 63]; };
 
 export const sectionsOf = doc => [...doc.querySelectorAll('main > section, main > .strip, footer')];
 export const nameOf = (el, i) => el.id || el.classList[0] || el.tagName.toLowerCase() + i;
@@ -22,9 +24,9 @@ export function locate(secs, cx, cy) {
 }
 
 export class Trail {
-  constructor() { this.done = ''; this.last = ''; this.run = 0; }
+  constructor() { this.done = '2:'; this.last = ''; this.run = 0; }
   push(p) {
-    const code = B64[p.s] + q(p.fx) + q(p.fy);
+    const code = B64[p.s] + q2(p.fx) + q2(p.fy);
     if (code === this.last && this.run < 63) { this.run++; return; }
     this.done += this.tail(); this.last = code; this.run = 0;
   }
@@ -34,11 +36,11 @@ export class Trail {
 
 /** Decodes a trail into [section, x 0–1, y 0–1, count] with x and y at cell centres. */
 export function decode(m) {
-  const out = [];
-  for (let i = 0; i < m.length;) {
-    if (m[i] === '~') { out[out.length - 1][3] += B64.indexOf(m[i + 1]); i += 2; continue; }
-    out.push([B64.indexOf(m[i]), (B64.indexOf(m[i + 1]) + .5) / 64, (B64.indexOf(m[i + 2]) + .5) / 64, 1]);
-    i += 3;
+  const out = [], v2 = m.startsWith('2:'), n = c => B64.indexOf(c);
+  for (let i = v2 ? 2 : 0; i < m.length;) {
+    if (m[i] === '~') { out[out.length - 1][3] += n(m[i + 1]); i += 2; continue; }
+    if (v2) { out.push([n(m[i]), ((n(m[i + 1]) << 6 | n(m[i + 2])) + .5) / 4096, ((n(m[i + 3]) << 6 | n(m[i + 4])) + .5) / 4096, 1]); i += 5; }
+    else { out.push([n(m[i]), (n(m[i + 1]) + .5) / 64, (n(m[i + 2]) + .5) / 64, 1]); i += 3; }
   }
   return out;
 }
