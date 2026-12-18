@@ -87,15 +87,31 @@ function aggregate() {
   $('filter').onchange = aggregate;
 }
 
-/* ---------- heatmap viewer: the live page at 50 % with a heat layer drawn inside it ---------- */
+/* ---------- heatmap viewer: the live page at 50 % with a heat layer drawn inside it ----------
+   The page is rendered at the visitor's own window size: the layout is not proportional,
+   so only the same width puts every point back on the element it was recorded over. */
+const clampSize = (w, h) => ({ w: Math.max(320, Math.min(2560, w || 1280)), h: Math.max(480, Math.min(1600, h || 800)) });
+function commonSize(vs) {
+  const n = new Map(); let best = null, bc = 0;
+  for (const v of vs) { const k = v.vw + 'x' + v.vh, c = (n.get(k) || 0) + 1; n.set(k, c); if (c > bc && v.vw) { bc = c; best = v; } }
+  return best ? clampSize(best.vw, best.vh) : clampSize(1440, 900);
+}
 function viewer(host, title, vs, lang, closable) {
+  const own = vs.length === 1 ? clampSize(vs[0].vw, vs[0].vh) : commonSize(vs);
+  const sizes = [[own, (vs.length === 1 ? "Visitor's window " : 'Most common window ') + own.w + '×' + own.h],
+    [clampSize(1440, 900), 'Desktop 1440×900'], [clampSize(390, 844), 'Phone 390×844']];
   host.innerHTML = `<div class="viewer"><div class="bar"><b>${title}</b>
     <span class="legend">less <i></i> more · <span class="dot"></span> contact click</span>
-    <span><select><option value="">Desktop layout</option><option value="mobile">Phone layout</option></select>
+    <span><select>${sizes.map(([, l], i) => `<option value="${i}">${l}</option>`).join('')}</select>
     ${closable ? '<button class="ghost">Close</button>' : ''}</span></div>
     <div class="frame"><iframe title="Heatmap" src="../?notrack&lang=${esc(lang || 'en')}"></iframe></div></div>`;
   const frame = host.querySelector('.frame'), iframe = host.querySelector('iframe');
-  host.querySelector('select').onchange = e => { frame.className = 'frame ' + e.target.value; iframe.src = iframe.src; };
+  const size = ({ w, h }) => {
+    Object.assign(iframe.style, { width: w + 'px', height: h + 'px' });
+    Object.assign(frame.style, { width: w / 2 + 'px', height: Math.min(h / 2, 800) + 'px' });
+  };
+  size(own);
+  host.querySelector('select').onchange = e => { size(sizes[+e.target.value][0]); iframe.src = iframe.src; };
   if (closable) host.querySelector('button').onclick = () => { host.innerHTML = ''; };
   iframe.onload = async () => {
     const doc = iframe.contentDocument;
