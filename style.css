@@ -146,6 +146,13 @@ footer>span{margin-right:auto}
 .credit .tip{position:absolute;right:0;bottom:calc(100% - 4px);white-space:nowrap;font:italic 400 17px/1.2 var(--display);color:var(--linen);opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
 .credit:hover .tip,.credit:focus-visible .tip{opacity:.9;transform:none}
 
+/* statistics consent */
+#consent{position:fixed;z-index:20;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,calc(100% - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border-radius:18px;background:rgb(12 10 9/.94);color:#e9dfd3;font-size:14px;line-height:1.45;box-shadow:0 10px 40px rgb(0 0 0/.25)}
+#consent p{flex:1 1 300px}#consent a{color:var(--gold)}
+#consent button{font:500 14px var(--body);border:1px solid #5a4c42;background:none;color:inherit;border-radius:99px;padding:9px 18px;cursor:pointer}
+#consent button[data-c=yes]{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.priv{font-size:13px;color:#8a7d72}
+
 /* gentle entrance, only where scroll timelines exist; content is visible otherwise */
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
 .about figure img,.after figure img,.big>figure img{animation:drift linear both;animation-timeline:view()}

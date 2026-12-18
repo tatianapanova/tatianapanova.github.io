@@ -51,7 +51,7 @@ html = f"""<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0a09">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23962733'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%23f4efe8' stroke-width='2.4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header id="head"><a href="#top">Tatiana Panova</a>
@@ -151,7 +151,8 @@ html = f"""<!DOCTYPE html>
 <div class="row">{tg(("Написать в Telegram","Написати в Telegram","Message on Telegram"),("Здравствуйте, Татьяна! Хочу рассказать Вам о себе.","Вітаю, Тетяно! Хочу розповісти Вам про себе.","Hello Tatiana! I would like to tell You about myself."))}<a class="link" target="_blank" rel="noopener" href="{IG}">Instagram @tatiii_panova</a></div></div>
 <a class="qr" href="{TG}" target="_blank" rel="noopener"><img src="img/telegram-qr.png" width="400" height="400" alt="Telegram QR" loading="lazy">@tatifomichova</a></section>
 </main>
-<footer><span>© 2026 Tatiana Panova</span><a class="link" target="_blank" rel="noopener" href="https://www.instagram.com/womencircle.warsaw">Women Circle Warsaw</a><a class="link" target="_blank" rel="noopener" href="https://www.instagram.com/womencircle.barcelona">Women Circle Barcelona</a><a class="credit" href="mailto:tastefulwebdesign@proton.me?subject=A%20page%20like%20that">tastefulwebdesign@proton.me{t("span","Хотите такую же страницу? Напишите мне.","Бажаєте таку саму сторінку? Напишіть мені.","Would You like a page like that? Contact me.",'class="tip"')}</a></footer>
+<footer><span>© 2026 Tatiana Panova</span><a class="link" target="_blank" rel="noopener" href="https://www.instagram.com/womencircle.warsaw">Women Circle Warsaw</a><a class="link" target="_blank" rel="noopener" href="https://www.instagram.com/womencircle.barcelona">Women Circle Barcelona</a><a class="credit" href="mailto:tastefulwebdesign@proton.me?subject=A%20page%20like%20that">tastefulwebdesign@proton.me{t("span","Хотите такую же страницу? Напишите мне.","Бажаєте таку саму сторінку? Напишіть мені.","Would You like a page like that? Contact me.",'class="tip"')}</a>{t("a","Политика конфиденциальности","Політика конфіденційності","Privacy policy",'class="link priv" href="privacy.html"')}</footer>
 <script src="main.js"></script>
+<script type="module" src="track.js"></script>
 </body></html>"""
 Path(__file__).with_name("index.html").write_text(html, encoding="utf-8")
