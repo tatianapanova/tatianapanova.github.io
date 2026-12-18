@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Visits · Tatiana Panova</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{--ink:#0c0a09;--ivory:#f4efe8;--linen:#e6dccf;--crimson:#962733;--gold:#dcb076;--line:#d6cab9}
+*{box-sizing:border-box;margin:0}
+body{font:400 15px/1.5 'Golos Text',system-ui,sans-serif;color:#2a211c;background:var(--ivory);padding:28px clamp(16px,4vw,56px) 80px}
+h1,h2{font-family:'Forum',Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:44px}h2{font-size:30px;margin:48px 0 6px}
+.note{color:#7a6c60;font-size:14px;max-width:80ch}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:99px;padding:8px 18px;background:var(--crimson);color:#fff}
+button.ghost{background:none;color:inherit;border:1px solid var(--line)}
+#login{max-width:340px;margin:12vh auto;display:grid;gap:12px}
+#login input{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+#err{color:var(--crimson);min-height:1.5em}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.kpis{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:22px}
+.kpis b{display:block;font:400 40px/1 'Forum',serif}.kpis span{font-size:13px;color:#7a6c60}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th{text-align:left;font-weight:500;color:#7a6c60;border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+#visits tbody tr{cursor:pointer}#visits tbody tr:hover{background:var(--linen)}
+#visits tbody tr.on{background:#efe4d6}
+.tag{display:inline-block;font-size:12px;border-radius:99px;padding:1px 8px;margin:1px 2px 1px 0;background:var(--linen)}
+.tag.contact{background:var(--crimson);color:#fff}.tag.designer{background:var(--gold)}
+.meter{height:8px;border-radius:4px;background:var(--crimson);min-width:2px}
+.scroll{max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.scroll table{margin:0}.scroll th{position:sticky;top:0;background:#fff}
+.viewer{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;display:inline-block;max-width:100%}
+.viewer .bar{margin-bottom:10px}
+.frame{width:640px;height:800px;max-width:100%;overflow:hidden;position:relative;background:var(--ink);border-radius:8px}
+.frame iframe{width:1280px;height:1600px;border:0;transform:scale(.5);transform-origin:0 0;position:absolute;inset:0}
+.frame.mobile{width:195px;height:422px}.frame.mobile iframe{width:390px;height:844px}
+.legend{display:flex;align-items:center;gap:8px;font-size:12px;color:#7a6c60}
+.legend i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#2b59ff,#20d0ff,#5ef06b,#ffe14a,#ff3b2f)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--crimson);border:2px solid #fff;box-shadow:0 0 0 1px var(--crimson);vertical-align:-1px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Visits</h1>
+  <input id="email" type="email" autocomplete="username" placeholder="Admin email" required>
+  <input id="pass" type="password" autocomplete="current-password" placeholder="Password" required>
+  <button>Sign in</button><div id="err"></div>
+</form>
+<p id="nocfg" class="note" hidden>Firebase is not configured yet: fill in firebase-config.js.</p>
+
+<div id="app" hidden>
+  <div class="bar"><h1>Visits</h1><div><span id="who" class="note"></span> <button class="ghost" id="out">Sign out</button></div></div>
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Sections and contact</h2>
+  <p class="note">For each section: how many visits reached it, average time spent on it, and how often a visit that reached it ended in a contact click (Telegram, Instagram or club). The last column compares time spent by visits that contacted Tatiana with those that did not: above 1 means people who wrote to her lingered there more.</p>
+  <div class="scroll"><table id="sections"></table></div>
+
+  <h2>Every visit</h2>
+  <p class="note">Click a row to see that visit's heatmap on the page. Mouse positions are stored per section, so visits from phones are shown on the desktop layout too.</p>
+  <div class="scroll"><table id="visits"></table></div>
+  <div id="one"></div>
+
+  <h2>All visits together</h2>
+  <div class="bar" style="justify-content:flex-start">
+    <label>Visits <select id="filter">
+      <option value="all">All</option><option value="contact">Only those who contacted Tatiana</option>
+      <option value="nocontact">Only those who did not</option><option value="fine">Mouse only</option><option value="touch">Touch only</option>
+    </select></label>
+  </div>
+  <div id="all"></div>
+</div>
+<script type="module" src="admin.js"></script>
+</body></html>
